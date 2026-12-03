@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Sakhi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f4f2f8;--sf:#fff;--ink:#241b35;--mu:#625c75;--ln:#e2dee9;--pr:#0e5a66;--ps:#e0eff1;--ac:#b83c62;--as:#fbe8ee;--go:#f0b544;--on:#fff;--bn:#2a1f3d;--bt:#f3effa;--sh:0 1px 2px rgba(36,27,53,.06),0 10px 28px rgba(36,27,53,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14121d;--sf:#1d1a2a;--ink:#f0eef6;--mu:#a9a3bd;--ln:#332e45;--pr:#5cc3d1;--ps:#14323a;--ac:#f07a9b;--as:#3a1f2b;--on:#10222a;--bn:#0e0c15;--bt:#f0eef6;--sh:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.25)}}
+:root[data-theme="dark"]{--bg:#14121d;--sf:#1d1a2a;--ink:#f0eef6;--mu:#a9a3bd;--ln:#332e45;--pr:#5cc3d1;--ps:#14323a;--ac:#f07a9b;--as:#3a1f2b;--on:#10222a;--bn:#0e0c15;--bt:#f0eef6;--sh:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.25)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "DM Sans","Noto Sans Devanagari",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:"Bricolage Grotesque","Noto Sans Devanagari",sans-serif;line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:700;max-width:15em}h2{font-size:clamp(1.55rem,3vw,2.1rem)}h3{font-size:1.08rem}
+p{margin:0 0 1em}a{color:var(--pr)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.nav{display:flex;align-items:center;gap:16px;height:64px}
+.brand{font:700 1.25rem "Bricolage Grotesque",sans-serif;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+.logo{width:28px;height:28px;border-radius:50% 50% 50% 7px;background:var(--pr);position:relative}.logo::after{content:"";position:absolute;right:-3px;top:-3px;width:11px;height:11px;border-radius:50%;background:var(--go)}
+nav{margin-left:auto;display:flex;gap:2px}
+nav a{padding:7px 12px;border-radius:99px;text-decoration:none;color:var(--mu);font-weight:500;font-size:.93rem;white-space:nowrap}
+nav a:hover{background:var(--ps);color:var(--pr)}
+.lang{display:flex;border:1.5px solid var(--ln);border-radius:99px;padding:3px;background:var(--sf)}
+.lang button{border:0;background:none;border-radius:99px;padding:4px 13px;cursor:pointer;font-weight:700;font-size:.88rem;color:var(--mu)}
+.lang button[aria-pressed=true]{background:var(--pr);color:var(--on)}
+.hero{padding:56px 0 32px;display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center}
+.lead{font-size:1.1rem;color:var(--mu);max-width:44ch}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--pr);color:var(--on);padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ln)}.btn.sm{padding:8px 15px;font-size:.9rem;border-radius:10px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.chat{background:var(--sf);border:1px solid var(--ln);border-radius:24px;box-shadow:var(--sh);display:flex;flex-direction:column;height:540px;overflow:hidden}
+.chat-h{padding:14px 18px;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:10px;font-weight:700}
+.dot{width:9px;height:9px;border-radius:50%;background:#2fb67c}.chat-h small{margin-left:auto;color:var(--mu);font-weight:400}
+.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:90%;padding:12px 15px;border-radius:16px;font-size:.95rem}
+.m p{margin:0 0 .6em}.m p:last-child{margin:0}
+.bot{background:var(--ps);border-bottom-left-radius:4px;align-self:flex-start}
+.me{background:var(--pr);color:var(--on);border-bottom-right-radius:4px;align-self:flex-end}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:.8rem;color:var(--mu)}
+.meta button{background:none;border:1px solid var(--ln);border-radius:99px;padding:2px 10px;cursor:pointer;color:var(--mu)}
+.meta button[aria-pressed=true]{background:var(--pr);color:var(--on);border-color:var(--pr)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 12px}
+.chip{background:var(--sf);border:1px solid var(--ln);border-radius:99px;padding:6px 13px;font-size:.85rem;cursor:pointer}.chip:hover{border-color:var(--pr);color:var(--pr)}
+.chat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--ln)}
+.chat input{flex:1;min-width:0}
+section{padding:60px 0}
+.sec-h{max-width:58ch;margin-bottom:26px}.sec-h p{color:var(--mu)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.tab{border:1.5px solid var(--ln);background:var(--sf);border-radius:99px;padding:9px 18px;cursor:pointer;font-weight:500;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{background:var(--sf);border:1px solid var(--ln);border-radius:24px;padding:28px;box-shadow:var(--sh)}.panel[hidden]{display:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+label{display:block;font-weight:500;font-size:.9rem;margin:12px 0 4px}
+input[type=text],input[type=number],select{width:100%;border:1px solid var(--ln);background:var(--bg);border-radius:10px;padding:10px 12px}
+.box{background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:16px;margin-top:14px}.box p{margin:.2em 0 .8em}
+.tag{display:inline-block;background:var(--ps);color:var(--pr);border-radius:8px;padding:3px 10px;margin:3px 4px 3px 0;font-size:.88rem;font-weight:500}.tag.r{background:var(--as);color:var(--ac)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-weight:400;font-size:1rem}.chk input{margin-top:6px;accent-color:var(--pr)}
+.bar{height:10px;border-radius:99px;background:var(--ln);overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--pr);transition:width .4s}
+.bar.a i{background:var(--ac)}.bar.g i{background:var(--go)}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:.92rem}
+.gl{border-bottom:1px solid var(--ln);padding:10px 0}.gl b{display:block}.gl span{color:var(--mu);font-size:.94rem}
+.note{font-size:.88rem;color:var(--mu)}
+.sos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:8px}
+.sos div{background:var(--as);border-radius:14px;padding:14px}.sos b{font:700 1.9rem "Bricolage Grotesque",sans-serif;color:var(--ac);display:block;line-height:1.1}.sos small{color:var(--mu)}
+.ct{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}.ct button{background:none;border:0;color:var(--ac);cursor:pointer}
+.band{background:var(--bn);color:var(--bt)}.band .sec-h p{color:inherit;opacity:.75}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;border:1px solid color-mix(in srgb,var(--bt) 22%,transparent);border-radius:16px;padding:18px 18px 18px 62px;position:relative;font-weight:500}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:15px;width:32px;height:32px;border-radius:50%;background:var(--go);color:#2a1f3d;display:grid;place-items:center;font-weight:700}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.pr div{border-left:4px solid var(--go);padding:2px 0 2px 16px}.pr div:nth-child(2){border-color:var(--ac)}.pr div:nth-child(3){border-color:var(--pr)}.pr p{color:var(--mu);margin:0;font-size:.95rem}
+footer{padding:34px 0;border-top:1px solid var(--ln);color:var(--mu);font-size:.9rem}footer ul{padding-left:1.1em;columns:2}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}.toast.on{opacity:1}
+@media(max-width:860px){.hero,.cols,.steps{grid-template-columns:1fr}.hero{padding-top:30px}.chat{height:490px}footer ul{columns:1}nav{display:none}.lang{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#top"><span class="logo"></span>AI Sakhi</a>
+<nav aria-label="Main"><a href="#explore" data-go="jobs" data-i="n1"></a><a href="#explore" data-go="courses" data-i="n2"></a><a href="#explore" data-go="money" data-i="n3"></a><a href="#explore" data-go="insurance" data-i="n4"></a><a href="#explore" data-go="safety" data-i="n5"></a><a href="#how" data-i="n6"></a></nav>
+<div class="lang" role="group" aria-label="Language"><button data-l="0">EN</button><button data-l="1" lang="hi">हिन्दी</button></div>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+<div><h1 data-i="h1"></h1><p class="lead" data-i="lead"></p>
+<div class="ctas"><a class="btn" href="#explore" data-i="c1"></a><a class="btn alt" href="#how" data-i="c2"></a></div></div>
+<div class="chat" role="region" aria-label="Sakhi">
+<div class="chat-h"><span class="dot"></span>Sakhi<small data-i="chd"></small></div>
+<div class="msgs" id="msgs" aria-live="polite"></div><div class="chips" id="chips"></div>
+<form id="cf"><input type="text" id="ci" data-ph="cip" autocomplete="off" aria-label="Question"><button class="btn" type="submit" data-i="send"></button></form>
+</div></div>
+
+<section id="explore" style="padding-top:24px"><div class="wrap">
+<div class="sec-h"><h2 data-i="th"></h2><p data-i="tp"></p></div>
+<div class="tabs" role="tablist"><button class="tab" role="tab" data-t="jobs" data-i="n1b"></button><button class="tab" role="tab" data-t="courses" data-i="n2"></button><button class="tab" role="tab" data-t="money" data-i="n3"></button><button class="tab" role="tab" data-t="insurance" data-i="n4"></button><button class="tab" role="tab" data-t="safety" data-i="n5"></button></div>
+
+<div class="panel" id="p-jobs" role="tabpanel"><div class="cols">
+<div><h3 data-i="jh"></h3>
+<label for="jr" data-i="jrl"></label><input type="text" id="jr" data-ph="jrp">
+<label for="js" data-i="jsl"></label><input type="text" id="js" data-ph="jsp">
+<label for="jl" data-i="jcl"></label><input type="text" id="jl" data-ph="jlp">
+<button class="btn sm" id="jb" style="margin-top:14px" data-i="jbt"></button><div class="box" id="jo" hidden></div></div>
+<div><h3 data-i="rh"></h3><div id="rc"></div><div class="bar"><i id="rb" style="width:0"></i></div><div class="row"><span id="rt"></span></div></div>
+</div></div>
+
+<div class="panel" id="p-courses" role="tabpanel" hidden><div class="cols">
+<div><h3 data-i="cgh"></h3><label for="cg" data-i="cgl"></label><select id="cg"></select><div class="box" id="co"></div>
+<p class="note" style="margin-top:14px" data-i="cnt"></p></div>
+<div><h3 data-i="cch"></h3><div id="cc"></div>
+<h3 style="margin-top:22px" data-i="csh"></h3>
+<p><a href="https://swayam.gov.in/" target="_blank" rel="noopener">SWAYAM</a><br><a href="https://www.skillindiadigital.gov.in/" target="_blank" rel="noopener">Skill India Digital Hub</a><br><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">National Career Service</a></p></div>
+</div></div>
+
+<div class="panel" id="p-money" role="tabpanel" hidden><div class="cols">
+<div><h3 data-i="bh"></h3>
+<label for="bi" data-i="bil"></label><input type="number" id="bi" min="0" placeholder="25000">
+<label for="bn" data-i="bnl"></label><input type="number" id="bn" min="0" placeholder="16000">
+<label for="bw" data-i="bwl"></label><input type="number" id="bw" min="0" placeholder="5000">
+<div class="box" id="bo"></div></div>
+<div><h3 data-i="uh"></h3><div id="ug"></div><p class="note" data-i="un"></p></div>
+</div></div>
+
+<div class="panel" id="p-insurance" role="tabpanel" hidden><div class="cols">
+<div><h3 data-i="ih"></h3><input type="text" id="ig" data-ph="igp" aria-label="Search"><div id="il" style="margin-top:8px"></div></div>
+<div><h3 data-i="iqh"></h3><div id="iqs"></div><div class="bar"><i id="ib" style="width:0"></i></div><div class="row"><span id="it"></span></div>
+<p class="note"><span data-i="irn"></span> <a href="https://irdai.gov.in/" target="_blank" rel="noopener">IRDAI</a></p></div>
+</div></div>
+
+<div class="panel" id="p-safety" role="tabpanel" hidden>
+<div class="sos"><div><b>112</b><small data-i="s1"></small></div><div><b>181</b><small data-i="s2"></small></div><div><b>1930</b><small data-i="s3"></small></div></div>
+<p class="note" data-i="sn"></p>
+<div class="cols" style="margin-top:12px">
+<div><h3 data-i="cth"></h3><label for="cn" data-i="cnl"></label><input type="text" id="cn"><label for="cp" data-i="cpl"></label><input type="text" id="cp" inputmode="tel">
+<button class="btn sm" id="ca" style="margin-top:12px" data-i="cad"></button><div id="cl" style="margin-top:10px"></div><p class="note" data-i="cns"></p></div>
+<div><h3 data-i="sph"></h3><div id="sp"></div></div>
+</div></div>
+</div></section>
+
+<section id="how" class="band"><div class="wrap">
+<div class="sec-h"><h2 data-i="hh"></h2><p data-i="hp"></p></div>
+<ol class="steps" id="steps"></ol></div></section>
+
+<section><div class="wrap">
+<div class="sec-h"><h2 data-i="lh"></h2></div>
+<div class="pr" id="pr"></div></div></section>
+</main>
+
+<footer><div class="wrap">
+<p><b data-i="fh"></b></p>
+<ul><li><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">National Career Service</a></li><li><a href="https://www.skillindiadigital.gov.in/" target="_blank" rel="noopener">Skill India Digital Hub</a></li><li><a href="https://swayam.gov.in/" target="_blank" rel="noopener">SWAYAM</a></li><li><a href="https://irdai.gov.in/" target="_blank" rel="noopener">IRDAI</a></li><li><a href="https://www.rbi.org.in/" target="_blank" rel="noopener">Reserve Bank of India</a></li></ul>
+<p data-i="fd"></p></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let I=st.get('lg',0)?1:0;
+const t=k=>D[k][I],x=p=>p[I];
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)}
+
+/* Content: every entry is [English (original), Hindi] */
+const D={
+ttl:['AI Sakhi – Your friend for work, money and safety','AI सखी – काम, पैसे और सुरक्षा में आपकी सहेली'],
+n1:['Jobs','नौकरी'],n1b:['Jobs & career','नौकरी और करियर'],n2:['Courses','कोर्स'],n3:['Money','पैसा'],n4:['Insurance','बीमा'],n5:['Safety','सुरक्षा'],n6:['How it works','कैसे काम करती है'],
+h1:['Your own friend for work, money and safety questions.','काम, पैसे और सुरक्षा के सवालों के लिए आपकी अपनी सखी।'],
+lead:['Sakhi means a trusted friend. Ask in simple words about jobs, free courses, budgets, insurance or safety, and get a clear answer with a next step.','सखी यानी पक्की सहेली। नौकरी, मुफ़्त कोर्स, बजट, बीमा या सुरक्षा के बारे में आसान भाषा में पूछिए, और साफ़ जवाब के साथ अगला कदम पाइए।'],
+c1:['Explore the tools','टूल देखिए'],c2:['How Sakhi works','सखी कैसे काम करती है'],
+chd:['Answers from trusted guides','भरोसेमंद गाइड से जवाब'],send:['Send','भेजें'],cip:['Ask about jobs, courses, money, insurance…','नौकरी, कोर्स, पैसे, बीमा के बारे में पूछिए…'],
+gr:['<p>Hello, I’m Sakhi. I can help with jobs, free courses, money, insurance and safety. What would you like to know?</p>','<p>नमस्ते, मैं सखी हूँ। मैं नौकरी, मुफ़्त कोर्स, पैसे, बीमा और सुरक्षा में मदद कर सकती हूँ। आप क्या जानना चाहेंगी?</p>'],
+df:['<p>I’m not sure about that, and guessing wouldn’t be right. Try asking about jobs, free courses, budgets, insurance or safety, or check an official source.</p>','<p>मुझे इसका पक्का जवाब नहीं पता, और अंदाज़ा लगाना ठीक नहीं होगा। नौकरी, मुफ़्त कोर्स, बजट, बीमा या सुरक्षा के बारे में पूछिए, या किसी आधिकारिक स्रोत से जाँचिए।</p>'],
+vf:['Check the official site:','आधिकारिक साइट पर जाँचें:'],ai:['AI advice can be wrong','AI की सलाह में गलती हो सकती है'],fy:['Helpful','काम का था'],fn:['Report a mistake','गलती बताइए'],ty:['Thanks for your feedback','आपके फ़ीडबैक के लिए शुक्रिया'],
+chp:[['Free Excel course with a certificate','सर्टिफ़िकेट वाला मुफ़्त Excel कोर्स',1],['How do I make a budget?','बजट कैसे बनाऊँ?',2],['What is a waiting period?','वेटिंग पीरियड क्या होता है?',4],['How can I stay safe?','सुरक्षित कैसे रहूँ?',5]],
+th:['Five tools, one place','पाँच टूल, एक जगह'],tp:['Each tool works on its own. What you type here stays on your device.','हर टूल अपने आप काम करता है। आप यहाँ जो लिखती हैं, वह आपके डिवाइस से बाहर नहीं जाता।'],
+jh:['Build your job search','अपनी नौकरी की खोज बनाइए'],jrl:['Role you want','आप कौन-सा काम चाहती हैं'],jsl:['Your skills (separate with commas)','आपके हुनर (कॉमा से अलग करें)'],jcl:['City','शहर'],jrp:['e.g. office assistant, data entry','जैसे ऑफ़िस असिस्टेंट, डेटा एंट्री'],jsp:['e.g. Excel, typing, Hindi','जैसे Excel, टाइपिंग, हिंदी'],jlp:['e.g. Pune','जैसे पुणे'],jbt:['Get search keywords','सर्च कीवर्ड पाइए'],
+jerr:['Enter a role first','पहले काम या पद लिखिए'],jk:['Try these searches','ये सर्च आज़माइए'],js2:['Put these skills first on your résumé','रिज़्यूमे में ये हुनर सबसे पहले लिखिए'],jn:['– search here. Verify the employer and the apply link before sharing personal details.','– यहाँ खोजिए। निजी जानकारी देने से पहले नियोक्ता और अप्लाई लिंक जाँच लें।'],
+rh:['Résumé checklist','रिज़्यूमे चेकलिस्ट'],
+rc:[['Name, phone and email at the top','सबसे ऊपर नाम, फ़ोन और ईमेल'],['A two-line summary of who you are','दो लाइन में आपका परिचय'],['Skills that match the job description','नौकरी के विवरण से मिलते हुनर'],['Education with year and result','शिक्षा, साल और नतीजे के साथ'],['Work, internships, volunteering or projects','काम, इंटर्नशिप, स्वयंसेवा या प्रोजेक्ट'],['Short bullets that start with action words','छोटे बिंदु, जो क्रिया शब्दों से शुरू हों'],['Proofread twice and save as a one-page PDF','दो बार पढ़कर जाँचिए और एक पन्ने की PDF बनाइए']],
+cgh:['Pick a learning path','सीखने का रास्ता चुनिए'],cgl:['I want to learn','मैं सीखना चाहती हूँ'],
+cg:[['Excel','एक्सेल','Spreadsheet basics, formulas, sorting and charts','स्प्रेडशीट की बुनियाद, फ़ॉर्मूला, सॉर्टिंग और चार्ट','“Excel” or “spreadsheet”','Office work, data entry, accounts support','दफ़्तर का काम, डेटा एंट्री, अकाउंट्स सपोर्ट'],['Communication','बातचीत का हुनर','Speaking and writing, emails, presentation basics','बोलना और लिखना, ईमेल, प्रेज़ेंटेशन की बुनियाद','“communication skills”','Helps in every job and in interviews','हर नौकरी और इंटरव्यू में काम आता है'],['Bookkeeping','बहीखाता','Ledgers, GST basics and software like Tally','खाता-बही, GST की बुनियाद और Tally जैसे सॉफ़्टवेयर','“accounting” or “bookkeeping”','Accounts assistant, small business support','अकाउंट्स असिस्टेंट, छोटे कारोबार में मदद'],['Digital marketing','डिजिटल मार्केटिंग','Social media, content and simple analytics','सोशल मीडिया, कंटेंट और आसान एनालिटिक्स','“digital marketing”','Freelancing, marketing assistant, selling online','फ़्रीलांसिंग, मार्केटिंग असिस्टेंट, ऑनलाइन बिक्री']],
+cw:['What you will learn','आप क्या सीखेंगी'],cf:['Where to look','कहाँ देखें'],cu:['Useful for','किसके काम का'],
+cnt:['AI Sakhi does not issue certificates. The course provider does, once you meet its conditions.','AI सखी सर्टिफ़िकेट नहीं देती। सर्टिफ़िकेट कोर्स देने वाला देता है, जब आप उसकी शर्तें पूरी कर लेती हैं।'],
+cch:['Check before you enrol','जुड़ने से पहले जाँचिए'],csh:['Where to start','शुरुआत कहाँ से करें'],
+cc:[['Who issues the certificate: the platform or a university?','सर्टिफ़िकेट कौन देता है: प्लेटफ़ॉर्म या कोई विश्वविद्यालय?'],['Is learning free but the certificate paid?','क्या सीखना मुफ़्त है पर सर्टिफ़िकेट पैसे का?'],['What must you finish: assignments, attendance or an exam?','पूरा करने के लिए क्या ज़रूरी है: असाइनमेंट, उपस्थिति या परीक्षा?'],['Is it self-paced, and for how long is it open?','क्या यह अपनी रफ़्तार से होता है, और कितने समय तक खुला है?'],['Do employers in your field recognise it?','क्या आपके क्षेत्र के नियोक्ता इसे मानते हैं?']],
+bh:['Monthly budget planner','मासिक बजट प्लानर'],bil:['Monthly income (₹)','महीने की कमाई (₹)'],bnl:['Needs: rent, food, travel, bills (₹)','ज़रूरतें: किराया, खाना, आना-जाना, बिल (₹)'],bwl:['Wants and other spending (₹)','शौक और बाकी खर्च (₹)'],
+b0:['Enter your income and spending to see where the money goes.','अपनी कमाई और खर्च लिखिए, देखिए पैसा कहाँ जा रहा है।'],bN:['Needs','ज़रूरतें'],bW:['Wants','शौक और बाकी खर्च'],bS:['Left for savings','बचत के लिए बचा'],bO:['Over budget','बजट से ज़्यादा खर्च'],tg:['goal','लक्ष्य'],
+bm1:['You are spending more than you earn. Start by looking at your biggest expense.','आप कमाई से ज़्यादा खर्च कर रही हैं। सबसे बड़े खर्च को पहले देखिए।'],bm2:['Well done. You are saving at least a fifth of your income.','बहुत बढ़िया। आप कमाई का कम से कम पाँचवाँ हिस्सा बचा रही हैं।'],bm3:['Try to raise your savings a little each month, even by a small fixed amount.','हर महीने थोड़ी बचत बढ़ाने की कोशिश कीजिए, चाहे छोटी तय रकम ही सही।'],
+uh:['Keep your money safe','अपना पैसा सुरक्षित रखिए'],
+ug:[['Never share your PIN or OTP','PIN या OTP कभी साझा न करें','No bank, app or officer asks for these. A PIN is only for sending money, never for receiving it.','कोई बैंक, ऐप या अधिकारी ये नहीं माँगता। PIN सिर्फ़ पैसे भेजने के लिए डालना होता है, पैसे पाने के लिए कभी नहीं।'],['Be careful with “collect” requests','“कलेक्ट” रिक्वेस्ट से सावधान रहें','If a stranger says you will receive money but must approve something, stop and say no.','अगर कोई अजनबी कहे कि पैसे मिलेंगे पर आपको कुछ अप्रूव करना है, तो रुकिए और मना कर दीजिए।'],['Check the name before you pay','पैसे भेजने से पहले नाम देखें','The name on screen should be the person you mean to pay.','स्क्रीन पर वही नाम हो जिसे आप पैसे भेजना चाहती हैं।'],['Report fraud quickly','धोखाधड़ी की रिपोर्ट जल्दी करें','Call 1930 or report at cybercrime.gov.in, and tell your bank right away.','1930 पर कॉल करें या cybercrime.gov.in पर रिपोर्ट करें, और तुरंत अपने बैंक को बताइए।']],
+un:['Sakhi explains concepts only. She never promises returns or recommends a specific investment.','सखी सिर्फ़ बातें समझाती है। वह रिटर्न का वादा नहीं करती और किसी खास निवेश की सलाह नहीं देती।'],
+ih:['Insurance words, made simple','बीमा के शब्द, आसान भाषा में'],igp:['Search a word, e.g. premium','कोई शब्द खोजिए, जैसे प्रीमियम'],nf:['Nothing found. Try another word.','कुछ नहीं मिला। कोई और शब्द आज़माइए।'],
+gl:[['Premium','प्रीमियम','The amount you pay, monthly or yearly, to keep the policy active.','पॉलिसी चालू रखने के लिए आप महीने या साल में जो रकम देती हैं।'],['Sum insured','बीमित राशि','The most the insurer will pay in a policy year.','एक पॉलिसी साल में बीमा कंपनी अधिकतम जितना पैसा देगी।'],['Waiting period','प्रतीक्षा अवधि','The time after buying when some claims are not yet covered.','पॉलिसी लेने के बाद का वह समय जब कुछ क्लेम अभी कवर नहीं होते।'],['Co-payment','को-पेमेंट','The share of each claim that you pay yourself.','हर क्लेम का वह हिस्सा जो आप खुद भरती हैं।'],['Exclusions','अपवर्जन','Situations or treatments the policy does not cover.','वे स्थितियाँ या इलाज जो पॉलिसी में कवर नहीं होते।'],['Cashless treatment','कैशलेस इलाज','At a network hospital, the insurer pays the hospital directly.','नेटवर्क अस्पताल में बीमा कंपनी सीधे अस्पताल को भुगतान करती है।']],
+iqh:['Questions to ask your insurer','बीमा कंपनी से पूछने वाले सवाल'],irn:['Read the final policy wording and confirm details with the insurer. The regulator is','पॉलिसी के अंतिम शब्द ज़रूर पढ़ें और बीमा कंपनी से जानकारी पक्की करें। नियामक है'],
+iq:[['What is the premium, and can it rise at renewal?','प्रीमियम कितना है, और क्या नवीनीकरण पर बढ़ सकता है?'],['What is the sum insured, and is there a room-rent limit?','बीमित राशि कितनी है, और क्या कमरे के किराए की सीमा है?'],['What is the waiting period for each condition?','हर बीमारी के लिए प्रतीक्षा अवधि कितनी है?'],['What is not covered?','क्या-क्या कवर नहीं होता?'],['How do I claim, and how long does it take?','क्लेम कैसे करूँ, और कितने दिन लगते हैं?']],
+s1:['National emergency number','राष्ट्रीय आपातकालीन नंबर'],s2:['Women’s helpline','महिला हेल्पलाइन'],s3:['Report cyber fraud','साइबर धोखाधड़ी की रिपोर्ट'],
+sn:['Numbers can change, so confirm on government sites. Sakhi is not an emergency service: she cannot call anyone and does not track your location.','नंबर बदल सकते हैं, इसलिए सरकारी वेबसाइट पर पक्का कर लें। सखी आपातकालीन सेवा नहीं है: वह किसी को कॉल नहीं कर सकती और आपकी लोकेशन ट्रैक नहीं करती।'],
+cth:['My trusted contacts','मेरे भरोसेमंद संपर्क'],cnl:['Name','नाम'],cpl:['Phone number','फ़ोन नंबर'],cad:['Add contact','संपर्क जोड़िए'],cns:['Saved only in this browser. You can remove a contact any time.','सिर्फ़ इस ब्राउज़र में सेव होता है। आप कभी भी कोई संपर्क हटा सकती हैं।'],
+ce:['No contacts yet. Add someone you trust.','अभी कोई संपर्क नहीं है। किसी भरोसेमंद को जोड़िए।'],cx:['Remove','हटाइए'],cer:['Enter a name and a valid phone number','नाम और सही फ़ोन नंबर लिखिए'],cok:['Contact saved on this device','संपर्क इस डिवाइस पर सेव हो गया'],
+sph:['A simple safety plan','एक आसान सुरक्षा योजना'],
+sp:[['Save 2–3 trusted contacts and tell them how to reach you.','2–3 भरोसेमंद संपर्क सेव करें और उन्हें बताइए कि आपसे कैसे जुड़ें।'],['When travelling alone, share your route and arrival time.','अकेले सफ़र करते समय अपना रास्ता और पहुँचने का समय साझा करें।'],['Keep your phone charged and remember 112.','फ़ोन चार्ज रखिए और 112 याद रखिए।'],['Never share an OTP, PIN or live location with strangers.','अजनबियों के साथ OTP, PIN या लाइव लोकेशन कभी साझा न करें।']],
+hh:['How Sakhi answers you','सखी आपको जवाब कैसे देती है'],hp:['Sakhi first finds the right information in trusted sources, then explains it in simple words.','सखी पहले भरोसेमंद स्रोतों में से सही जानकारी ढूँढ़ती है, और फिर उसे सरल शब्दों में समझाती है।'],
+stp:[['You ask a question','आप सवाल पूछती हैं'],['Sakhi spots the topic','सखी विषय पहचानती है'],['Trusted sources are checked','भरोसेमंद स्रोत जाँचे जाते हैं'],['She explains in plain words','वह आसान भाषा में समझाती है'],['She shows your next step','वह आपका अगला कदम बताती है'],['You give feedback','आप फ़ीडबैक देती हैं']],
+lh:['Built with clear limits','साफ़ सीमाओं के साथ बनाया गया'],
+lm:[['Privacy first','पहले निजता','Sakhi never asks for a password, OTP or full bank details.','सखी कभी पासवर्ड, OTP या पूरी बैंक जानकारी नहीं माँगती।'],['Honest about mistakes','गलती मानने की ईमानदारी','Answers are AI advice and can be wrong. Check jobs, fees, policies and helplines with the official provider.','जवाब AI की सलाह हैं और गलत हो सकते हैं। नौकरी, फ़ीस, पॉलिसी और हेल्पलाइन आधिकारिक स्रोत से जाँचिए।'],['Within her limits','अपनी सीमा में','No diagnosis, legal verdicts or personal investment advice. Sakhi helps you reach the right expert.','कोई निदान, कानूनी फ़ैसला या निजी निवेश सलाह नहीं। सखी आपको सही विशेषज्ञ तक पहुँचाने में मदद करती है।'],['Not an emergency service','आपातकालीन सेवा नहीं','In danger, call 112 or reach a trusted person directly.','खतरे में 112 पर कॉल करें या किसी भरोसेमंद व्यक्ति से सीधे संपर्क करें।']],
+fh:['Please check these sources','ये स्रोत ज़रूर जाँचें'],fd:['AI Sakhi is a student project prototype, for information and support only. It does not replace a doctor, lawyer, financial adviser, emergency service or government body.','AI सखी एक स्टूडेंट प्रोजेक्ट प्रोटोटाइप है, सिर्फ़ जानकारी और सहायता के लिए। यह डॉक्टर, वकील, वित्तीय सलाहकार, आपातकालीन सेवा या सरकारी संस्थाओं की जगह नहीं लेता।']};
+
+const SRC={ncs:['National Career Service','https://www.ncs.gov.in/'],sw:['SWAYAM','https://swayam.gov.in/'],sid:['Skill India Digital Hub','https://www.skillindiadigital.gov.in/'],irdai:['IRDAI','https://irdai.gov.in/'],rbi:['Reserve Bank of India','https://www.rbi.org.in/']};
+const KB=[
+{k:['job','naukri','career','resume','résumé','cv','interview','hiring','नौकरी','रिज़्यूमे','इंटरव्यू','करियर'],s:['ncs'],a:['<p>Start your job search like this:</p><ul><li>Pick one or two roles and see which skills they ask for.</li><li>Search by role and city on a trusted portal.</li><li>Verify the employer before sharing details. A real employer never asks you to pay for a job.</li></ul><p>The <b>Jobs & career</b> tool below builds search keywords for you.</p>','<p>नौकरी की खोज ऐसे शुरू कीजिए:</p><ul><li>एक या दो पद चुनिए और देखिए उनमें कौन-से हुनर माँगे जाते हैं।</li><li>किसी भरोसेमंद पोर्टल पर पद और शहर से खोजिए।</li><li>जानकारी देने से पहले नियोक्ता को जाँचिए। असली नियोक्ता नौकरी के लिए पैसे नहीं माँगता।</li></ul><p>नीचे <b>नौकरी और करियर</b> टूल आपके लिए सर्च कीवर्ड बना देता है।</p>']},
+{k:['course','excel','learn','free','certificate','skill','कोर्स','सीख','मुफ़्त','सर्टिफ़िकेट','प्रमाणपत्र','हुनर'],s:['sw','sid'],a:['<p>For free or low-cost learning, start with SWAYAM and Skill India Digital Hub. Before you enrol, check whether there is a certificate, whether it is free or paid, and what you must finish to earn it.</p><p>Pick a topic in the <b>Courses</b> tool to see a learning path.</p>','<p>मुफ़्त या सस्ती पढ़ाई के लिए SWAYAM और Skill India Digital Hub से शुरू कीजिए। जुड़ने से पहले जाँचिए कि सर्टिफ़िकेट मिलता है या नहीं, वह मुफ़्त है या पैसे का, और उसके लिए क्या पूरा करना होगा।</p><p><b>कोर्स</b> टूल में कोई विषय चुनकर सीखने का रास्ता देखिए।</p>']},
+{k:['budget','save','saving','money','paisa','paise','salary','loan','bank','बजट','बचत','पैसे','पैसा','कर्ज','लोन','बैंक'],s:['rbi'],a:['<p>A simple start is the 50/30/20 rule: about half of income for needs, 30% for wants, and 20% for savings or paying off debt. Adjust it to your situation. First write down one month of spending, then set a small savings goal.</p><p>Try the budget planner in the <b>Money</b> tool.</p>','<p>शुरुआत के लिए 50/30/20 नियम: कमाई का लगभग आधा ज़रूरतों पर, 30% शौक पर, और 20% बचत या कर्ज़ चुकाने पर। इसे अपनी हालत के हिसाब से बदलिए। पहले एक महीने के खर्च लिखिए, फिर एक छोटा बचत लक्ष्य तय कीजिए।</p><p><b>पैसा</b> टूल में बजट प्लानर आज़माइए।</p>']},
+{k:['upi','scam','fraud','otp','pin','cyber','धोखा','ठगी','धोखाधड़ी'],s:['rbi'],a:['<p>Never share your UPI PIN or OTP. You never need a PIN to receive money. If money was lost to fraud, tell your bank at once, call <b>1930</b> or report at cybercrime.gov.in.</p>','<p>UPI PIN या OTP किसी से साझा न करें। पैसे पाने के लिए PIN की ज़रूरत कभी नहीं पड़ती। अगर धोखे से पैसे चले गए हों, तुरंत बैंक को बताइए, <b>1930</b> पर कॉल कीजिए या cybercrime.gov.in पर रिपोर्ट कीजिए।</p>']},
+{k:['insurance','bima','policy','premium','claim','waiting','बीमा','पॉलिसी','प्रीमियम','प्रतीक्षा','वेटिंग'],s:['irdai'],a:['<p>Insurance pays an agreed loss in return for a premium. Compare the <b>sum insured</b>, <b>waiting period</b>, <b>exclusions</b>, <b>co-payment</b> and how claims work. Read the final policy wording and name a nominee before you buy.</p><p>The <b>Insurance</b> tool has a glossary and a question checklist.</p>','<p>बीमा प्रीमियम के बदले तय नुकसान की भरपाई करता है। <b>बीमित राशि</b>, <b>प्रतीक्षा अवधि</b>, <b>अपवर्जन</b>, <b>को-पेमेंट</b> और क्लेम की प्रक्रिया की तुलना कीजिए। खरीदने से पहले पॉलिसी के अंतिम शब्द पढ़िए और नॉमिनी लिखिए।</p><p><b>बीमा</b> टूल में शब्दावली और सवालों की चेकलिस्ट है।</p>']},
+{k:['safe','safety','suraksha','emergency','helpline','police','danger','harassment','सुरक्षा','खतरा','पुलिस','हेल्पलाइन','सुरक्षित'],s:[],a:['<p>If you are in danger, call <b>112</b> now or reach a trusted person. Sakhi is not an emergency service. She cannot call for help or track you.</p><p>To plan ahead: keep 2–3 trusted contacts, share your travel details and keep your phone charged. The <b>Safety</b> tool lets you save contacts on this device.</p>','<p>अगर आप खतरे में हैं, अभी <b>112</b> पर कॉल करें या किसी भरोसेमंद व्यक्ति से संपर्क करें। सखी आपातकालीन सेवा नहीं है। वह मदद के लिए कॉल नहीं कर सकती और आपको ट्रैक नहीं करती।</p><p>पहले से तैयारी के लिए: 2–3 भरोसेमंद संपर्क रखिए, सफ़र की जानकारी साझा कीजिए और फ़ोन चार्ज रखिए। <b>सुरक्षा</b> टूल में आप संपर्क इस डिवाइस पर सेव कर सकती हैं।</p>']}];
+
+/* Tabs */
+function openTab(k){$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));$$('.panel').forEach(p=>p.hidden=p.id!=='p-'+k)}
+$$('.tab').forEach(b=>b.onclick=()=>openTab(b.dataset.t));$$('[data-go]').forEach(a=>a.addEventListener('click',()=>openTab(a.dataset.go)));openTab('jobs');
+
+/* Checklists */
+function checks(el,key,sk,done){const s=st.get(sk,[]);$(el).innerHTML='';D[key].forEach((p,i)=>{const l=document.createElement('label');l.className='chk';l.innerHTML=`<input type="checkbox"${s.includes(i)?' checked':''}><span>${x(p)}</span>`;l.firstChild.onchange=()=>{st.set(sk,$$(el+' input').map((c,j)=>c.checked?j:-1).filter(j=>j>=0));done&&done()};$(el).append(l)});done&&done()}
+function prog(el,bar,txt,key){const n=$$(el+' input:checked').length,m=D[key].length;$(bar).style.width=n/m*100+'%';$(txt).textContent=I?`${m} में से ${n} पूरे`:`${n} of ${m} done`}
+
+/* Chat */
+const msgs=$('#msgs');
+function add(h,c,m){const d=document.createElement('div');d.className='m '+c;d.innerHTML=h;if(m)d.append(m);msgs.append(d);msgs.scrollTop=msgs.scrollHeight}
+function find(q){q=q.toLowerCase();let b=null,sc=0;KB.forEach(e=>{let s=0;e.k.forEach(w=>{if(q.includes(w))s+=w.length>3?2:1});if(s>sc){sc=s;b=e}});return b}
+function ans(e){if(!e){add(t('df'),'bot');return}
+ const m=document.createElement('div');m.className='meta',src=e.s.map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`).join(', ');
+ m.innerHTML=(src?`<span>${t('vf')} ${src}</span>`:'')+`<span>${t('ai')}</span>`;
+ const fb=[t('fy'),t('fn')].map(l=>{const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-pressed','false');b.onclick=()=>{fb.forEach(o=>o.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');toast(t('ty'))};return b});
+ m.append(...fb);add(x(e.a),'bot',m)}
+function ask(q,e){add(esc(q),'me');setTimeout(()=>ans(e===undefined?find(q):KB[e]),350)}
+$('#cf').onsubmit=ev=>{ev.preventDefault();const v=$('#ci').value.trim();if(!v)return;$('#ci').value='';ask(v)};
+
+/* Jobs */
+$('#jb').onclick=()=>{const r=$('#jr').value.trim(),s=$('#js').value.split(',').map(a=>a.trim()).filter(Boolean),l=$('#jl').value.trim(),o=$('#jo');
+ if(!r){toast(t('jerr'));$('#jr').focus();return}
+ const kw=[r,'entry level '+r,r+' fresher',r+' work from home'];if(l)kw.push(r+' '+l);
+ o.hidden=false;o.innerHTML=`<b>${t('jk')}</b><p>`+kw.map(k=>`<span class="tag">${esc(k)}</span>`).join('')+'</p>'+(s.length?`<b>${t('js2')}</b><p>`+s.map(k=>`<span class="tag r">${esc(k)}</span>`).join('')+'</p>':'')+`<p class="note" style="margin:0"><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">National Career Service</a> ${t('jn')}</p>`};
+
+/* Courses */
+function cgr(){const r=D.cg[+$('#cg').value||0],s=r[4];$('#co').innerHTML=`<b>${t('cw')}</b><p>${r[2+I]}</p><b>${t('cf')}</b><p>${I?`SWAYAM और Skill India Digital Hub पर खोजिए: ${s}`:`Search ${s} on SWAYAM and Skill India Digital Hub`}</p><b>${t('cu')}</b><p style="margin:0">${r[5+I]}</p>`}
+$('#cg').onchange=cgr;
+
+/* Money */
+const fm=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function bud(){const g=i=>+$(i).value||0,inc=g('#bi');if(!inc){$('#bo').textContent=t('b0');return}
+ const need=g('#bn'),want=g('#bw'),left=inc-need-want,p=v=>Math.max(0,Math.min(100,v/inc*100));
+ const row=(n,v,tg,c)=>`<div class="row"><span>${n}</span><span>${fm(v)} · ${Math.round(v/inc*100)}% (${t('tg')} ~${tg}%)</span></div><div class="bar ${c}"><i style="width:${p(v)}%"></i></div>`;
+ $('#bo').innerHTML=row(t('bN'),need,50,'')+row(t('bW'),want,30,'g')+row(left>=0?t('bS'):t('bO'),Math.abs(left),20,'a')+`<p style="margin:0;font-size:.92rem">${left<0?t('bm1'):left/inc>=.2?t('bm2'):t('bm3')}</p>`}
+$$('#p-money input').forEach(i=>i.oninput=bud);
+
+/* Insurance */
+function il(){const q=$('#ig').value.toLowerCase(),r=D.gl.filter(g=>g.join(' ').toLowerCase().includes(q));
+ $('#il').innerHTML=r.length?r.map(g=>`<div class="gl"><b>${I?`${g[1]} (${g[0]})`:g[0]}</b><span>${g[2+I]}</span></div>`).join(''):`<p class="note">${t('nf')}</p>`}
+$('#ig').oninput=il;
+
+/* Safety */
+let cts=st.get('ct',[]);
+function cl(){$('#cl').innerHTML=cts.length?cts.map((c,i)=>`<div class="ct"><span><b>${esc(c[0])}</b><br><a href="tel:${esc(c[1].replace(/[^+\d]/g,''))}">${esc(c[1])}</a></span><button data-i="${i}">${t('cx')}</button></div>`).join(''):`<p class="note">${t('ce')}</p>`;
+ $$('#cl button').forEach(b=>b.onclick=()=>{cts.splice(+b.dataset.i,1);st.set('ct',cts);cl()})}
+$('#ca').onclick=()=>{const n=$('#cn').value.trim(),p=$('#cp').value.trim();if(!n||!/\d{5,}/.test(p)){toast(t('cer'));return}cts.push([n,p]);st.set('ct',cts);$('#cn').value=$('#cp').value='';cl();toast(t('cok'))};
+
+/* Render everything in the chosen language (English is the original) */
+function render(){
+ document.documentElement.lang=I?'hi':'en';document.title=t('ttl');
+ $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+ $$('[data-l]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===I));
+ checks('#rc','rc','rc',()=>prog('#rc','#rb','#rt','rc'));checks('#cc','cc','cc');checks('#iqs','iq','ic',()=>prog('#iqs','#ib','#it','iq'));checks('#sp','sp','sp');
+ const cur=$('#cg').value||0;$('#cg').innerHTML=D.cg.map((r,i)=>`<option value="${i}">${r[I]}</option>`).join('');$('#cg').value=cur;cgr();
+ $('#ug').innerHTML=D.ug.map(g=>`<div class="gl"><b>${g[I]}</b><span>${g[2+I]}</span></div>`).join('');
+ $('#steps').innerHTML=D.stp.map(s=>`<li>${s[I]}</li>`).join('');
+ $('#pr').innerHTML=D.lm.map(m=>`<div><h3>${m[I]}</h3><p>${m[2+I]}</p></div>`).join('');
+ bud();il();cl();if(!$('#jo').hidden)$('#jb').onclick();
+ msgs.innerHTML='';add(t('gr'),'bot');
+ $('#chips').innerHTML='';D.chp.forEach(c=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=c[I];b.onclick=()=>ask(c[I],c[2]);$('#chips').append(b)});
+}
+$$('[data-l]').forEach(b=>b.onclick=()=>{I=+b.dataset.l;st.set('lg',I);render()});
+render();
+</script>
+</body>
+</html>
